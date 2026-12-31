@@ -13,7 +13,7 @@
     "db:reset": "supabase db reset && npm run db:seed",
     "db:seed": "esbuild tools/seed-supabase.ts --bundle --tsconfig=tsconfig.base.json --platform=node --format=esm --packages=external --log-level=warning --outfile=tmp/seed-supabase.mjs && node tmp/seed-supabase.mjs",
     "db:test": "supabase test db",
-    "db:types": "supabase gen types typescript --local > libs/backend/supabase/src/lib/database.types.ts && prettier --write libs/backend/supabase/src/lib/database.types.ts",
+    "db:types": "supabase gen types typescript > libs/backend/supabase/src/lib/database.types.ts && prettier --write libs/backend/supabase/src/lib/database.types.ts",
     "functions:serve": "supabase functions serve",
     "functions:test": "sh tools/test-functions.sh",
     "test:supabase": "sh tools/test-supabase.sh"
@@ -47,7 +47,7 @@
     "nx": "23.3.3",
     "postcss": "^8.5.29",
     "prettier": "^3.8.1",
-    "supabase": "^2.120.0",
+    "supabase": "^3.8.0",
     "tailwindcss": "^4.3.5",
     "tslib": "^2.3.0",
     "typescript": "~6.0.3",
