@@ -1,4 +1,4 @@
-import { assert, assertEquals, assertRejects } from 'jsr:@std/assert@1';
+import { assert, assertEquals, assertRejects } from 'jsr:@std/assert@1.0.19';
 import { authEmailFor } from '../_shared/auth-identity.ts';
 import { cleanup, createClub, invoke, platformAdmin, signIn } from './helpers.ts';
 

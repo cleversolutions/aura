@@ -1,6 +1,6 @@
 // Helpers for the edge function tests, which run against a local Supabase (`npm run functions:test`).
-import { createClient, SupabaseClient } from 'npm:@supabase/supabase-js@2';
-import { assert } from 'jsr:@std/assert@1';
+import { createClient, SupabaseClient } from 'npm:@supabase/supabase-js@2.117.3';
+import { assert } from 'jsr:@std/assert@1.0.19';
 
 export const API_URL = Deno.env.get('SUPABASE_URL') ?? 'http://127.0.0.1:54321';
 const ANON_KEY = Deno.env.get('SUPABASE_ANON_KEY')!;
