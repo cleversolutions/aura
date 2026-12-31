@@ -18,7 +18,7 @@ import {
   toUser,
 } from '../_shared/admin.ts';
 import { authEmailFor, normalizeUsername } from '../_shared/auth-identity.ts';
-import type { SupabaseClient } from 'npm:@supabase/supabase-js@2';
+import type { SupabaseClient } from 'npm:@supabase/supabase-js@2.117.3';
 
 serve(async (req, body) => {
   const admin = adminClient();

@@ -1,6 +1,6 @@
 // Shared plumbing for Aura's edge functions: the service-role client, caller checks, responses,
 // asset uploads and temporary passwords. Only edge functions hold the service-role key.
-import { createClient, SupabaseClient, User as AuthUser } from 'npm:@supabase/supabase-js@2';
+import { createClient, SupabaseClient, User as AuthUser } from 'npm:@supabase/supabase-js@2.117.3';
 import { DEFAULT_LOGIN_DOMAIN, authEmailFor } from './auth-identity.ts';
 
 export const LOGIN_DOMAIN = Deno.env.get('AURA_LOGIN_DOMAIN') || DEFAULT_LOGIN_DOMAIN;

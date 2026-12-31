@@ -212,6 +212,10 @@ npm run test:supabase    # Supabase repository tests (seed and delete their own 
 
 CI runs all of these in a separate `supabase` job.
 
+The edge functions import `supabase-js` by exact version, because `npm audit` and Dependabot don't cover them. After
+updating it in `package-lock.json`, change it in `supabase/functions` too; CI runs `tools/check-function-imports.mjs`
+to check they match.
+
 To apply new migrations to a local database without losing its data, use `npx supabase migration up --local`
 instead of `db:reset`. Everything else above leaves existing clubs alone.
 

@@ -23,6 +23,11 @@ jobs:
           cache: 'npm'
 
       - run: npm ci
+      # Only what ships to users blocks a merge; Dependabot covers the build and test tools.
+      - name: Production dependencies have no high or critical advisories
+        run: npm audit --omit=dev --audit-level=high
+      - name: Edge function imports are pinned
+        run: node tools/check-function-imports.mjs
       - run: npx nx format:check --base=origin/main
       - run: npx nx run-many -t test build
 
