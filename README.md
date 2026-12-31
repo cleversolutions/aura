@@ -224,7 +224,7 @@ instead of `db:reset`. Everything else above leaves existing clubs alone.
 The app is free for clubs and is meant to run on free tiers: Cloudflare Pages for the app and Supabase's free plan.
 Neither account exists yet; until then production builds use the mock backend.
 
-1. Create the Supabase project. Apply the schema with `npx supabase link` and `npx supabase db push`, deploy the
+1. Create the Supabase project. Apply the schema with `npx supabase link` and `npx supabase db push --remote`, deploy the
    functions with `npx supabase functions deploy`, and set their secrets:
    `npx supabase secrets set AURA_PUBLIC_SUPABASE_URL=https://<project>.supabase.co AURA_LOGIN_DOMAIN=login.aura.invalid`.
    In Auth settings, turn off sign-ups and email confirmations. Create the platform admin as a user with

@@ -928,12 +928,12 @@ export type Database = {
           archived_at: string | null;
           icon_192_url: string | null;
           icon_512_url: string | null;
-          id: string | null;
-          ink: string | null;
-          logo_url: string | null;
-          name: string | null;
-          paper: string | null;
-          slug: string | null;
+          id: string;
+          ink: string;
+          logo_url: string;
+          name: string;
+          paper: string;
+          slug: string;
         };
         ComputedFields: never;
         Insert: {
