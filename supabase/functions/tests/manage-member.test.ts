@@ -57,8 +57,9 @@ Deno.test('manage-member', async (t) => {
       assertEquals((await manage(parent.client, coach.user.id, 'disable')).status, 403);
     });
 
-    await t.step('team staff make a parent on their team team staff; club staff make them a parent again', async () => {
+    await t.step('team staff make a parent on their team team staff and back; club staff too', async () => {
       const joe = await join('joe@test.example', 'parent');
+      const otherCoach = await join('coach14@test.example', 'staff', 'U14B');
       const role = (client: typeof clubAdmin, id: string, kind: string) =>
         invoke(client, 'manage-member', { id, action: 'role', kind });
       const inviteAsJoe = (email: string) =>
@@ -76,8 +77,13 @@ Deno.test('manage-member', async (t) => {
       // Same sign-in, now with team staff's powers.
       assertEquals((await inviteAsJoe('b@test.example')).status, 200);
       await invoke(coach.client, 'update-member', { id: joe.user.id, title: 'Head Coach' });
-      assertEquals((await role(coach.client, joe.user.id, 'parent')).status, 403);
       assertEquals((await role(joe.client, joe.user.id, 'parent')).status, 403);
+      // Team staff of another team can't, but Joe's own team staff can, and again.
+      assertEquals((await role(otherCoach.client, joe.user.id, 'parent')).status, 403);
+      const demoted = await role(coach.client, joe.user.id, 'parent');
+      assertEquals(demoted.status, 200, JSON.stringify(demoted.data));
+      assertEquals([demoted.data['kind'], demoted.data['title']], ['parent', undefined]);
+      assertEquals((await role(coach.client, joe.user.id, 'staff')).status, 200);
 
       const back = await role(clubAdmin, joe.user.id, 'parent');
       assertEquals(back.status, 200, JSON.stringify(back.data));

@@ -260,7 +260,7 @@ describe('ClubStore', () => {
     await expect(store.setMemberTitle('dana', 'Head Coach')).rejects.toThrow('Only club staff');
   });
 
-  it('lets team staff make parents on their own teams team staff, and club staff make them parents again', async () => {
+  it('lets team staff move members of their own teams between parent and team staff, and club staff anyone', async () => {
     const store = await setup('dana');
     const parent = store.users().find((u) => u.kind === 'parent' && u.teams.join() === 'U12G')!;
     const players = store.profiles().filter((p) => p.parentIds.includes(parent.id));
@@ -273,8 +273,12 @@ describe('ClubStore', () => {
     expect(store.user(parent.id)).toMatchObject({ kind: 'staff', teams: ['U12G'] });
     expect(store.profiles().filter((p) => p.parentIds.includes(parent.id))).toEqual(players);
     await store.setMemberTitle(parent.id, 'Head Coach');
-    expect(store.canChangeRole(store.user(parent.id)!, 'parent')).toBe(false);
     expect(store.canChangeRole(store.user('dana')!, 'parent')).toBe(false);
+    expect(store.canChangeRole(store.user(parent.id)!, 'parent')).toBe(true);
+    await store.setMemberRole(parent.id, 'parent');
+    expect(store.user(parent.id)).toMatchObject({ kind: 'parent', teams: ['U12G'] });
+    expect(store.user(parent.id)?.title).toBeUndefined();
+    await store.setMemberRole(parent.id, 'staff');
 
     await store.signOut();
     await store.signIn('sam@spartans.example', 'password');
