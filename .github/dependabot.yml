@@ -1,0 +1,47 @@
+# Does not cover the edge functions' `npm:` and `jsr:` imports: tools/check-function-imports.mjs
+# keeps those on the versions in package-lock.json.
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      # Released together, with peer dependencies on each other's exact versions.
+      angular:
+        patterns:
+          - '@angular/*'
+          - '@angular-devkit/*'
+          - '@schematics/angular'
+      nx:
+        patterns:
+          - 'nx'
+          - '@nx/*'
+      vitest:
+        patterns:
+          - 'vitest'
+          - '@vitest/*'
+      analog:
+        patterns:
+          - '@analogjs/*'
+    ignore:
+      # Major versions of these need their migrations run (`npx nx migrate`), so they are done by hand.
+      - dependency-name: '@angular/*'
+        update-types: ['version-update:semver-major']
+      - dependency-name: '@angular-devkit/*'
+        update-types: ['version-update:semver-major']
+      - dependency-name: '@schematics/angular'
+        update-types: ['version-update:semver-major']
+      - dependency-name: 'nx'
+        update-types: ['version-update:semver-major']
+      - dependency-name: '@nx/*'
+        update-types: ['version-update:semver-major']
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      actions:
+        patterns:
+          - '*'

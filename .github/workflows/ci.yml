@@ -13,16 +13,21 @@ jobs:
   main:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
         with:
           fetch-depth: 0
 
-      - uses: actions/setup-node@v5
+      - uses: actions/setup-node@v7
         with:
           node-version-file: package.json
           cache: 'npm'
 
       - run: npm ci
+      # Only what ships to users blocks a merge; Dependabot covers the build and test tools.
+      - name: Production dependencies have no high or critical advisories
+        run: npm audit --omit=dev --audit-level=high
+      - name: Edge function imports are pinned
+        run: node tools/check-function-imports.mjs
       - run: npx nx format:check --base=origin/main
       - run: npx nx run-many -t test build
 
@@ -30,9 +35,9 @@ jobs:
   supabase:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
 
-      - uses: actions/setup-node@v5
+      - uses: actions/setup-node@v7
         with:
           node-version-file: package.json
           cache: 'npm'
