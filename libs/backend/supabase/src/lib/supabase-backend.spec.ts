@@ -580,7 +580,7 @@ describe.skipIf(!url)('Supabase backend (local)', () => {
       await auth.signIn({ clubSlug: SPARTANS_SLUG, username: 'sam@spartans.example', password: 'password' });
     });
 
-    it('lets team staff make a parent on their own team team staff and back, and club staff too', async () => {
+    it('lets team staff make a parent on their own team team staff, and club staff make them a parent again', async () => {
       const { auth, directory } = setup();
       await auth.signIn({ clubSlug: SPARTANS_SLUG, username: 'dana@spartans.example', password: 'password' });
       const { users } = await directory.load();
@@ -595,9 +595,7 @@ describe.skipIf(!url)('Supabase backend (local)', () => {
         kind: 'staff',
         teams: parent.teams,
       });
-      expect((await directory.setMemberRole(parent.id, 'parent')).kind).toBe('parent');
-      await expect(directory.setMemberRole(dana.id, 'parent')).rejects.toThrow('Only club staff');
-      await directory.setMemberRole(parent.id, 'staff');
+      await expect(directory.setMemberRole(parent.id, 'parent')).rejects.toThrow('Only club staff');
       await auth.signOut();
 
       await auth.signIn({ clubSlug: SPARTANS_SLUG, username: 'sam@spartans.example', password: 'password' });
