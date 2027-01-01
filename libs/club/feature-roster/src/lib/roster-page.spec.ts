@@ -262,6 +262,8 @@ describe('RosterPage', () => {
       expect(club.user(parent.id)?.kind).toBe('staff');
       expect(h.sheet()?.textContent).toContain('Team Staff');
       expect(h.sheet()?.textContent).not.toContain('MAKE TEAM STAFF');
+      // Only club staff make them a parent again.
+      expect(h.sheet()?.textContent).not.toContain('MAKE PARENT');
       expect(section('TEAM STAFF')).toContain(parent.name);
 
       // Jordan's other team, U18B, isn't Dana's.
