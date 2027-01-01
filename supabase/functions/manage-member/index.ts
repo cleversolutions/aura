@@ -9,8 +9,8 @@
 // - delete: club staff. Their messages stay, shown as from a former member; they are unlinked from
 //   players, threads and teams, and their RSVPs and sign-in are deleted.
 // - role: makes a parent team staff (`kind: 'staff'`), or team staff a parent again (`kind: 'parent'`),
-//   keeping their sign-in, teams and players; invites too. Club staff either way; team staff make
-//   parents on their own teams staff (changesRole). A parent again loses their title.
+//   keeping their sign-in, teams and players; invites too. Club staff for anyone; team staff,
+//   either way, for members whose teams are all theirs (changesRole). A parent again loses their title.
 // - remove-player (`profile` instead of `id`): takes a player off the roster (remove_player(), which
 //   checks the caller may), with their RSVPs. Their parents, and their own sign-in, leave the team
 //   unless another of their players is on it; a player's sign-in left on no team is removed from
@@ -84,7 +84,7 @@ serve(async (req, body) => {
     const kind = text(body, 'kind');
     if (kind !== 'staff' && kind !== 'parent') throw new HttpError(400, 'Make them team staff or a parent.');
     if (!changesRole(me, target, kind)) {
-      throw new HttpError(403, 'Only club staff, and team staff for parents on their own teams, change roles.');
+      throw new HttpError(403, 'Only club staff, and team staff for members of their own teams, change roles.');
     }
     const title = kind === 'parent' ? null : target.title;
     check(await admin.from('members').update({ kind, title }).eq('id', target.id), 'Change role');

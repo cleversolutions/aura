@@ -534,7 +534,7 @@ export class MockDirectoryRepository extends DirectoryRepository {
     if (!user) return this.db.fail('Member not found.');
     const me = this.me();
     if (!me || !canChangeRole(me, user, kind)) {
-      return this.db.fail('Only club staff, and team staff for parents on their own teams, change roles.');
+      return this.db.fail('Only club staff, and team staff for members of their own teams, change roles.');
     }
     user.kind = kind;
     if (kind === 'parent') delete user.title;

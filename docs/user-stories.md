@@ -315,8 +315,8 @@ or the "club created" screen). Each person then chooses their own.
 - When Evan (U11 Boys staff) opens Rosa's details on the Roster → MAKE TEAM STAFF and confirms CHANGE ROLE
 - Then Rosa moves to the U11 Boys TEAM STAFF list, keeps her sign-in, and stays Liam's parent. Evan can then give
   her a title (US-3.20).
-- Team staff can only do this for parents whose teams are all theirs. Club staff can for any parent.
-- Only club staff turn team staff back into parents (MAKE PARENT), which also clears their title.
+- Team staff turn team staff back into parents (MAKE PARENT) the same way, which also clears their title.
+- Team staff can only change the role of members whose teams are all theirs. Club staff can for anyone.
 - Invites can change role too, for someone invited as a parent who is really a coach. Club staff and players
   can't be changed, and nobody changes their own role.
 
